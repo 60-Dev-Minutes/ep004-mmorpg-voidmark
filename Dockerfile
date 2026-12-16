@@ -7,7 +7,7 @@ RUN npm run build
 
 FROM node:22-alpine
 WORKDIR /app
-COPY package*.json ./
+COPY --chown=node:node package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --chown=node:node client ./client
