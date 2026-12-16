@@ -1,0 +1,72 @@
+module.exports = [
+  {
+    code: 'SCOUT_MK1',
+    displayName: 'Scout Mk I',
+    class: 'Scout',
+    hull: 120,
+    shield: 90,
+    cargoCapacity: 28,
+    miningRate: 2,
+    warpSpeed: 9,
+    moduleSlots: 1,
+    crewCapacity: 4,
+    tier: 1,
+    price: 0
+  },
+  {
+    code: 'MINER_MK1',
+    displayName: 'Miner Mk I',
+    class: 'Miner',
+    hull: 130,
+    shield: 80,
+    cargoCapacity: 48,
+    miningRate: 5,
+    warpSpeed: 5,
+    moduleSlots: 2,
+    crewCapacity: 6,
+    tier: 1,
+    price: 2400
+  },
+  {
+    code: 'INTERCEPTOR_MK1',
+    displayName: 'Interceptor Mk I',
+    class: 'Interceptor',
+    hull: 170,
+    shield: 130,
+    cargoCapacity: 24,
+    miningRate: 1,
+    warpSpeed: 8,
+    moduleSlots: 3,
+    crewCapacity: 6,
+    tier: 2,
+    price: 5200
+  },
+  {
+    code: 'HAULER_MK1',
+    displayName: 'Hauler Mk I',
+    class: 'Hauler',
+    hull: 220,
+    shield: 120,
+    cargoCapacity: 85,
+    miningRate: 2,
+    warpSpeed: 4,
+    moduleSlots: 2,
+    crewCapacity: 12,
+    tier: 2,
+    price: 5800
+  },
+  {
+    code: 'CRUISER_MK1',
+    displayName: 'Cruiser Mk I',
+    class: 'Cruiser',
+    hull: 320,
+    shield: 260,
+    cargoCapacity: 66,
+    miningRate: 3,
+    warpSpeed: 6,
+    moduleSlots: 4,
+    crewCapacity: 20,
+    tier: 4,
+    price: 14500
+  }
+];

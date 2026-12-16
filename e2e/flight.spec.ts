@@ -1,0 +1,231 @@
+import { test, expect, type Page } from '@playwright/test';
+
+async function launch(page: Page) {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('#connection')).toHaveText('Online');
+  await expect(page.locator('#failure')).toBeHidden();
+  return errors;
+}
+test('flight, multiple cameras, navigation, landing, cargo and offline reload', async ({ page, context }) => {
+  const errors = await launch(page);
+  await page.click('#next');
+  await expect(page.locator('#modelName')).toContainText('Miner');
+  await page.click('#trial');
+  const read = page.locator('#readouts');
+  await expect(read).toContainText('Chase');
+  await page.click('[data-cmd="camera"]');
+  await expect(read).toContainText('Tactical');
+  await page.keyboard.press('c');
+  await expect(read).toContainText('Cockpit');
+  await page.keyboard.press('c');
+  await page.getByLabel('Weapon').selectOption({ index: 1 });
+  await page.keyboard.down('r');
+  await expect(read).not.toContainText('Alt 0.0');
+  await page.keyboard.up('r');
+  await expect(page.getByLabel('Weapon').locator('option:checked')).toHaveText('Pulse Cannon');
+  await page.click('#radarBtn');
+  await expect(page.locator('#atlas')).toBeVisible();
+  await page.click('#mapClose');
+  await page.click('[data-cmd="inspect"]');
+  await expect(page.locator('#content')).toContainText('Land here');
+  await page.click('#dismiss');
+  await page.click('#guide');
+  await expect(read).toContainText('Auto');
+  await page.click('#guide');
+  await expect(page.locator('#goal')).toContainText('Mine resources');
+  await page.click('#guide');
+  await expect(page.locator('#player')).toContainText('2/28');
+  await page.click('[data-cmd="inspect"]');
+  await expect(page.locator('#content table tbody tr')).toHaveCount(8);
+  await page.click('#dismiss');
+  await page.click('[data-cmd="launch"]');
+  await expect(read).toContainText('Auto');
+  await expect(page.locator('#target [data-cmd="warp"]')).toHaveText('Warp', { timeout: 18000 });
+  await page.click('#target [data-cmd="warp"]');
+  await expect(read).toContainText('Docked');
+  await page.click('[data-cmd="cargo"]');
+  await page.getByText('Sell at station', { exact: true }).click();
+  await expect(page.locator('#content')).toContainText('No cargo yet');
+  await page.click('#dismiss');
+  for (const tab of ['ship', 'market', 'user', 'quests', 'nav']) {
+    await page.click('[data-cmd="' + tab + '"]');
+    await expect(page.locator('#content h3').first()).toBeVisible();
+    await page.click('#dismiss');
+  }
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#hud')).toBeVisible();
+  await expect(page.locator('#connection')).not.toHaveText('Online');
+  await context.setOffline(false);
+  await expect(page.locator('#connection')).toHaveText('Online');
+  expect(errors).toEqual([]);
+});
+test('register, chat, logout, return through login and Classic', async ({ page }) => {
+  const errors = await launch(page);
+  await page.getByText('Register', { exact: true }).click();
+  await page.fill('[name=user]', 'cosmicFox');
+  await page.fill('[name=email]', 'fox@example.test');
+  await page.fill('[name=password]', 'testflight123');
+  await page.click('#auth .primary');
+  await page.selectOption('[name=faction]', 'IRON_SYNDICATE');
+  await page.click('#auth .primary');
+  await expect(page.locator('#player')).toContainText('cosmicFox');
+  await page.click('[data-cmd="chat"]');
+  await page.fill('#content input', 'ready for launch');
+  await page.click('#content form button');
+  await expect(page.locator('#discussion')).toContainText('ready for launch');
+  await page.click('#dismiss');
+  await page.click('#settings');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.fill('[name=identity]', 'cosmicFox');
+  await page.fill('[name=password]', 'testflight123');
+  await page.click('#auth .primary');
+  await expect(page.locator('#player')).toContainText('cosmicFox');
+  await page.goto('/classic');
+  await expect(page.locator('canvas').first()).toBeAttached();
+  expect(errors).toEqual([]);
+});
+test('mobile stick and altitude buttons', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors = await launch(page);
+  await page.click('#trial');
+  await expect(page.locator('#hint')).toContainText('stick');
+  await page.click('#briefing');
+  await expect(page.locator('#content .lesson')).toHaveCount(3);
+  await page.click('#dismiss');
+  await page.setViewportSize({ width: 667, height: 375 });
+  await expect(page.locator('#guide')).toBeVisible();
+  await page.click('#guide');
+  await expect(page.locator('#guide')).toContainText('Warp');
+  await page.click('#alternate');
+  await expect(page.locator('#guide')).toContainText('Fly');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const stick = page.locator('#joystick');
+  await expect(stick).toBeVisible();
+  const r = (await stick.boundingBox())!;
+  await page.mouse.move(r.x + r.width / 2, r.y + 4);
+  await page.mouse.down();
+  await expect(page.locator('#readouts')).toContainText('u/s');
+  await page.mouse.up();
+  const up = (await page.locator('[data-hold=r]').boundingBox())!;
+  await page.mouse.move(up.x + 10, up.y + 10);
+  await page.mouse.down();
+  await expect(page.locator('#readouts')).not.toContainText('Alt 0.0');
+  await page.mouse.up();
+  await page.click('[data-cmd=nav]');
+  await expect(page.locator('#content')).toContainText('Deep Vein');
+  expect(errors).toEqual([]);
+});
+test('two pilots share a sector and sector chat, then separate after a relay jump', async ({
+  page,
+  browser,
+}) => {
+  const second = await browser.newPage({ viewport: { width: 880, height: 720 } });
+  try {
+    const firstErrors = await launch(page);
+    await page.click('#trial');
+    await expect(page.locator('#hud')).toBeVisible();
+    const secondErrors = await launch(second);
+    await second.click('#trial');
+    await expect(second.locator('#hud')).toBeVisible();
+    const name = await second.locator('#player b').innerText();
+    await expect(page.locator('.marker.pilot')).toHaveText(name);
+    await second.click('[data-cmd=chat]');
+    await page.click('[data-cmd=chat]');
+    await page.fill('#content input', 'Convoy ready');
+    await page.click('#content form button');
+    await expect(second.locator('#discussion')).toContainText('Convoy ready');
+    await second.click('#dismiss');
+    await second.click('[data-cmd=nav]');
+    await second
+      .locator('.box')
+      .filter({ hasText: 'Relay 0-0' })
+      .getByRole('button', { name: 'Warp' })
+      .click();
+    await expect(second.locator('#target .mono')).toHaveText('Docked');
+    await second.click('[data-cmd=nav]');
+    await second.locator('#content button[data-act=jump]').first().click();
+    await expect(second.locator('#system')).toContainText('Quadrant 1-0');
+    await expect(page.locator('.marker.pilot')).toHaveCount(0);
+    await second.click('[data-cmd=chat]');
+    await expect(second.locator('#discussion')).not.toContainText('Convoy ready');
+    expect([...firstErrors, ...secondErrors]).toEqual([]);
+  } finally {
+    await second.close();
+  }
+});
+
+test('flight school from registration through the first survey and optional replay', async ({ page }) => {
+  const errors = await launch(page);
+  await page.getByText('Register', { exact: true }).click();
+  await page.fill('[name=user]', 'schoolPilot');
+  await page.fill('[name=email]', 'school@example.test');
+  await page.fill('[name=password]', 'trainingFlight7');
+  await page.click('#auth .primary');
+  await page.locator('[name=pilot]').waitFor();
+  await page.click('#auth .primary');
+  const guide = page.locator('#guide');
+  const goal = page.locator('#goal');
+  const drawer = page.locator('#content');
+  await expect(goal).toContainText('Land on Astra');
+  await page.click('#fold');
+  await expect(guide).toBeHidden();
+  await page.click('[data-cmd=quests]');
+  await expect(drawer.locator('[data-act="quests/accept"]')).toHaveCount(0);
+  await drawer.getByText('Flight school', { exact: true }).click();
+  await expect(drawer.locator('.lesson')).toHaveCount(3);
+  await drawer.getByText('Resume lesson').click();
+  await guide.click();
+  await expect(guide).toContainText('Warp');
+  await guide.click();
+  await expect(page.locator('#player')).toContainText('Lv 2');
+  await expect(guide).toHaveText('Mine ore');
+  await guide.click();
+  await expect(goal).toContainText('2/30');
+  await guide.click();
+  await expect(guide).toHaveText('Stop mining');
+  await expect(goal).toContainText('4/30');
+  await guide.click();
+  await expect(guide).toHaveText('Fill hold');
+  await page.reload();
+  await expect(guide).toHaveText('Fill hold');
+  await expect(goal).toContainText('4/30');
+  await guide.click();
+  await expect(goal).toContainText('Hold full', { timeout: 40000 });
+  await expect(page.locator('#player')).toContainText('28/28');
+  await guide.click();
+  await drawer.getByRole('button', { name: 'Sell to colony' }).click();
+  await expect(page.locator('#drawer')).toBeHidden();
+  await expect(guide).toHaveText('Mine remaining');
+  await guide.click();
+  await expect(goal).toHaveText('Flight school complete');
+  await expect(page.locator('#player')).toContainText('Lv 4');
+  await guide.click();
+  await expect(drawer).toContainText('Suggested first contract');
+  await drawer.locator('[data-act="quests/accept"]').first().click();
+  await expect(guide).toContainText('Scan Astra');
+  await guide.click();
+  await expect(goal).toContainText('1/2');
+  await guide.click();
+  await expect(guide).toContainText('Warp');
+  await guide.click();
+  await expect(guide).toHaveText('Collect reward');
+  await guide.click();
+  await drawer.locator('[data-act="quests/complete"]').click();
+  await expect(goal).toContainText('Explore sectors');
+  await drawer.getByText('Flight school', { exact: true }).click();
+  await drawer.getByText('Replay training').click();
+  await expect(page.locator('#phase')).toContainText('Practice');
+  await page.reload();
+  await expect(page.locator('#phase')).toContainText('Practice');
+  await page.click('#briefing');
+  await drawer.getByText('End practice').click();
+  await expect(goal).toContainText('Explore sectors');
+  await expect(page.locator('#player')).toContainText('Lv 4');
+  expect(errors).toEqual([]);
+});

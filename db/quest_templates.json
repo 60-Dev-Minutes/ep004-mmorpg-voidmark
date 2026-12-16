@@ -1,0 +1,1466 @@
+{
+  "generatedAt": "2026-02-24T02:48:39.507Z",
+  "count": 50,
+  "templates": [
+    {
+      "templateCode": "MINING_T1_01",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 1-1",
+      "description": "Extract 19 units of silica from designated nodes.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "silica",
+          "amount": 19
+        }
+      ],
+      "rewards": {
+        "coin": 143,
+        "xp": 92,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T2_02",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 2-2",
+      "description": "Extract 26 units of copper ore from designated nodes.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "copper_ore",
+          "amount": 26
+        }
+      ],
+      "rewards": {
+        "coin": 202,
+        "xp": 126,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T3_03",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 3-3",
+      "description": "Extract 33 units of water ice from designated nodes.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "water_ice",
+          "amount": 33
+        }
+      ],
+      "rewards": {
+        "coin": 275,
+        "xp": 168,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T4_04",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 4-4",
+      "description": "Extract 40 units of uranium ore from designated nodes.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "uranium_ore",
+          "amount": 40
+        }
+      ],
+      "rewards": {
+        "coin": 376,
+        "xp": 224,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T5_05",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 5-5",
+      "description": "Extract 47 units of quantum crystal from designated nodes.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "quantum_crystal",
+          "amount": 47
+        }
+      ],
+      "rewards": {
+        "coin": 491,
+        "xp": 289,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T1_06",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 1-6",
+      "description": "Extract 24 units of iron ore from designated nodes.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "iron_ore",
+          "amount": 24
+        }
+      ],
+      "rewards": {
+        "coin": 158,
+        "xp": 102,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T2_07",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 2-7",
+      "description": "Extract 31 units of nickel from designated nodes.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "nickel",
+          "amount": 31
+        }
+      ],
+      "rewards": {
+        "coin": 217,
+        "xp": 136,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T3_08",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 3-8",
+      "description": "Extract 38 units of titanium ore from designated nodes.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "titanium_ore",
+          "amount": 38
+        }
+      ],
+      "rewards": {
+        "coin": 290,
+        "xp": 178,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T4_09",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 4-9",
+      "description": "Extract 45 units of xenon gas from designated nodes.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "xenon_gas",
+          "amount": 45
+        }
+      ],
+      "rewards": {
+        "coin": 391,
+        "xp": 234,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "MINING_T5_10",
+      "questType": "MINING",
+      "displayName": "Resource Sweep 5-10",
+      "description": "Extract 52 units of iridium ore from designated nodes.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "mine",
+          "resource": "iridium_ore",
+          "amount": 52
+        }
+      ],
+      "rewards": {
+        "coin": 506,
+        "xp": 299,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T1_01",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 1-1",
+      "description": "Deliver 13 units of iron ore to Orion Port.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "iron_ore",
+          "amount": 13,
+          "destination": "Orion Port"
+        }
+      ],
+      "rewards": {
+        "coin": 123,
+        "xp": 82,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T2_02",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 2-2",
+      "description": "Deliver 18 units of nickel to Vega Outpost.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "nickel",
+          "amount": 18,
+          "destination": "Vega Outpost"
+        }
+      ],
+      "rewards": {
+        "coin": 174,
+        "xp": 112,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T3_03",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 3-3",
+      "description": "Deliver 23 units of titanium ore to Aegis Relay.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "titanium_ore",
+          "amount": 23,
+          "destination": "Aegis Relay"
+        }
+      ],
+      "rewards": {
+        "coin": 237,
+        "xp": 150,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T4_04",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 4-4",
+      "description": "Deliver 28 units of xenon gas to Kepler Trade Hub.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "xenon_gas",
+          "amount": 28,
+          "destination": "Kepler Trade Hub"
+        }
+      ],
+      "rewards": {
+        "coin": 324,
+        "xp": 200,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T5_05",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 5-5",
+      "description": "Deliver 33 units of iridium ore to New Horizon Station.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "iridium_ore",
+          "amount": 33,
+          "destination": "New Horizon Station"
+        }
+      ],
+      "rewards": {
+        "coin": 423,
+        "xp": 258,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T1_06",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 1-6",
+      "description": "Deliver 18 units of silica to Orion Port.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "silica",
+          "amount": 18,
+          "destination": "Orion Port"
+        }
+      ],
+      "rewards": {
+        "coin": 138,
+        "xp": 92,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T2_07",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 2-7",
+      "description": "Deliver 23 units of copper ore to Vega Outpost.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "copper_ore",
+          "amount": 23,
+          "destination": "Vega Outpost"
+        }
+      ],
+      "rewards": {
+        "coin": 189,
+        "xp": 122,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T3_08",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 3-8",
+      "description": "Deliver 28 units of water ice to Aegis Relay.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "water_ice",
+          "amount": 28,
+          "destination": "Aegis Relay"
+        }
+      ],
+      "rewards": {
+        "coin": 252,
+        "xp": 160,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T4_09",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 4-9",
+      "description": "Deliver 33 units of uranium ore to Kepler Trade Hub.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "uranium_ore",
+          "amount": 33,
+          "destination": "Kepler Trade Hub"
+        }
+      ],
+      "rewards": {
+        "coin": 339,
+        "xp": 210,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "DELIVERY_T5_10",
+      "questType": "DELIVERY",
+      "displayName": "Cargo Chain 5-10",
+      "description": "Deliver 38 units of quantum crystal to New Horizon Station.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "deliver",
+          "resource": "quantum_crystal",
+          "amount": 38,
+          "destination": "New Horizon Station"
+        }
+      ],
+      "rewards": {
+        "coin": 438,
+        "xp": 268,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T1_01",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 1-1",
+      "description": "Neutralize 3 pirate vessels near frontier lanes.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 3
+        }
+      ],
+      "rewards": {
+        "coin": 183,
+        "xp": 112,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T2_02",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 2-2",
+      "description": "Neutralize 4 pirate vessels near frontier lanes.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 4
+        }
+      ],
+      "rewards": {
+        "coin": 258,
+        "xp": 153,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T3_03",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 3-3",
+      "description": "Neutralize 6 pirate vessels near frontier lanes.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 6
+        }
+      ],
+      "rewards": {
+        "coin": 351,
+        "xp": 204,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T4_04",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 4-4",
+      "description": "Neutralize 7 pirate vessels near frontier lanes.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 7
+        }
+      ],
+      "rewards": {
+        "coin": 480,
+        "xp": 272,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T5_05",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 5-5",
+      "description": "Neutralize 8 pirate vessels near frontier lanes.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 8
+        }
+      ],
+      "rewards": {
+        "coin": 627,
+        "xp": 351,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T1_06",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 1-6",
+      "description": "Neutralize 5 pirate vessels near frontier lanes.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 5
+        }
+      ],
+      "rewards": {
+        "coin": 198,
+        "xp": 122,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T2_07",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 2-7",
+      "description": "Neutralize 6 pirate vessels near frontier lanes.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 6
+        }
+      ],
+      "rewards": {
+        "coin": 273,
+        "xp": 163,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T3_08",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 3-8",
+      "description": "Neutralize 7 pirate vessels near frontier lanes.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 7
+        }
+      ],
+      "rewards": {
+        "coin": 366,
+        "xp": 214,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T4_09",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 4-9",
+      "description": "Neutralize 9 pirate vessels near frontier lanes.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 9
+        }
+      ],
+      "rewards": {
+        "coin": 495,
+        "xp": 282,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "BOUNTY_T5_10",
+      "questType": "BOUNTY",
+      "displayName": "Pirate Interdiction 5-10",
+      "description": "Neutralize 10 pirate vessels near frontier lanes.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "defeat",
+          "target": "pirate_fighter",
+          "amount": 10
+        }
+      ],
+      "rewards": {
+        "coin": 642,
+        "xp": 361,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T1_01",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 1-1",
+      "description": "Scan 2 anomaly signatures in uncharted nodes.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 2
+        }
+      ],
+      "rewards": {
+        "coin": 113,
+        "xp": 87,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T2_02",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 2-2",
+      "description": "Scan 3 anomaly signatures in uncharted nodes.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 3
+        }
+      ],
+      "rewards": {
+        "coin": 160,
+        "xp": 119,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T3_03",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 3-3",
+      "description": "Scan 4 anomaly signatures in uncharted nodes.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 4
+        }
+      ],
+      "rewards": {
+        "coin": 218,
+        "xp": 159,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T4_04",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 4-4",
+      "description": "Scan 4 anomaly signatures in uncharted nodes.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 4
+        }
+      ],
+      "rewards": {
+        "coin": 298,
+        "xp": 212,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T5_05",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 5-5",
+      "description": "Scan 5 anomaly signatures in uncharted nodes.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 5
+        }
+      ],
+      "rewards": {
+        "coin": 389,
+        "xp": 274,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T1_06",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 1-6",
+      "description": "Scan 4 anomaly signatures in uncharted nodes.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 4
+        }
+      ],
+      "rewards": {
+        "coin": 128,
+        "xp": 97,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T2_07",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 2-7",
+      "description": "Scan 5 anomaly signatures in uncharted nodes.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 5
+        }
+      ],
+      "rewards": {
+        "coin": 175,
+        "xp": 129,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T3_08",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 3-8",
+      "description": "Scan 5 anomaly signatures in uncharted nodes.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 5
+        }
+      ],
+      "rewards": {
+        "coin": 233,
+        "xp": 169,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T4_09",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 4-9",
+      "description": "Scan 6 anomaly signatures in uncharted nodes.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 6
+        }
+      ],
+      "rewards": {
+        "coin": 313,
+        "xp": 222,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "SCAN_T5_10",
+      "questType": "SCAN",
+      "displayName": "Anomaly Sweep 5-10",
+      "description": "Scan 7 anomaly signatures in uncharted nodes.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "scan",
+          "target": "anomaly_signature",
+          "amount": 7
+        }
+      ],
+      "rewards": {
+        "coin": 404,
+        "xp": 284,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T1_01",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 1-1",
+      "description": "Escort 1 civilian convoy routes through hostile sectors.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 1
+        }
+      ],
+      "rewards": {
+        "coin": 203,
+        "xp": 122,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T2_02",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 2-2",
+      "description": "Escort 2 civilian convoy routes through hostile sectors.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 2
+        }
+      ],
+      "rewards": {
+        "coin": 286,
+        "xp": 166,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T3_03",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 3-3",
+      "description": "Escort 2 civilian convoy routes through hostile sectors.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 2
+        }
+      ],
+      "rewards": {
+        "coin": 389,
+        "xp": 222,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T4_04",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 4-4",
+      "description": "Escort 3 civilian convoy routes through hostile sectors.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 3
+        }
+      ],
+      "rewards": {
+        "coin": 532,
+        "xp": 296,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T5_05",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 5-5",
+      "description": "Escort 3 civilian convoy routes through hostile sectors.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 3
+        }
+      ],
+      "rewards": {
+        "coin": 695,
+        "xp": 382,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T1_06",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 1-6",
+      "description": "Escort 2 civilian convoy routes through hostile sectors.",
+      "minLevel": 1,
+      "maxLevel": 10,
+      "tier": 1,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 2
+        }
+      ],
+      "rewards": {
+        "coin": 218,
+        "xp": 132,
+        "materials": [
+          {
+            "resource": "iron_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 150,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T2_07",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 2-7",
+      "description": "Escort 3 civilian convoy routes through hostile sectors.",
+      "minLevel": 5,
+      "maxLevel": 20,
+      "tier": 2,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 3
+        }
+      ],
+      "rewards": {
+        "coin": 301,
+        "xp": 176,
+        "materials": [
+          {
+            "resource": "copper_ore",
+            "amount": 1
+          }
+        ]
+      },
+      "cooldownSeconds": 180,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T3_08",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 3-8",
+      "description": "Escort 3 civilian convoy routes through hostile sectors.",
+      "minLevel": 9,
+      "maxLevel": 30,
+      "tier": 3,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 3
+        }
+      ],
+      "rewards": {
+        "coin": 404,
+        "xp": 232,
+        "materials": [
+          {
+            "resource": "titanium_ore",
+            "amount": 2
+          }
+        ]
+      },
+      "cooldownSeconds": 210,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T4_09",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 4-9",
+      "description": "Escort 4 civilian convoy routes through hostile sectors.",
+      "minLevel": 13,
+      "maxLevel": 40,
+      "tier": 4,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 4
+        }
+      ],
+      "rewards": {
+        "coin": 547,
+        "xp": 306,
+        "materials": [
+          {
+            "resource": "uranium_ore",
+            "amount": 3
+          }
+        ]
+      },
+      "cooldownSeconds": 240,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    },
+    {
+      "templateCode": "ESCORT_T5_10",
+      "questType": "ESCORT",
+      "displayName": "Convoy Guard 5-10",
+      "description": "Escort 4 civilian convoy routes through hostile sectors.",
+      "minLevel": 17,
+      "maxLevel": 50,
+      "tier": 5,
+      "objectives": [
+        {
+          "kind": "escort",
+          "target": "civilian_convoy",
+          "amount": 4
+        }
+      ],
+      "rewards": {
+        "coin": 710,
+        "xp": 392,
+        "materials": [
+          {
+            "resource": "iridium_ore",
+            "amount": 4
+          }
+        ]
+      },
+      "cooldownSeconds": 270,
+      "repeatWindowHours": 24,
+      "factionLock": null
+    }
+  ]
+}

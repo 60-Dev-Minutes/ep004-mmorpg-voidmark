@@ -1,0 +1,19 @@
+{
+  "name": "Voidmark",
+  "short_name": "Voidmark",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1018",
+  "theme_color": "#0f1f2f",
+  "description": "Mine. Transport. Quest. Expand the frontier.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

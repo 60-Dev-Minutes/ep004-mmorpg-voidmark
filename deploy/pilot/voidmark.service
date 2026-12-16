@@ -1,0 +1,39 @@
+[Unit]
+Description=Voidmark private flight realm
+After=postgresql@16-voidmark.service network.target
+Requires=postgresql@16-voidmark.service
+
+[Service]
+User=voidmark
+Group=voidmark
+WorkingDirectory=/opt/voidmark/current
+EnvironmentFile=/etc/voidmark/realm.env
+Environment=NODE_ENV=production UV_THREADPOOL_SIZE=2
+ExecStart=/usr/bin/node --max-old-space-size=88 src/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=35
+MemoryHigh=150M
+MemoryMax=200M
+CPUWeight=20
+CPUQuota=35%
+IOWeight=20
+TasksMax=48
+OOMScoreAdjust=500
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

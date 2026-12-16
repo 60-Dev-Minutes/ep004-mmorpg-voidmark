@@ -1,0 +1,49 @@
+{
+  "name": "voidmark",
+  "version": "0.1.0",
+  "description": "Voidmark: a 3D browser space RPG with one persistent multiplayer realm",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "migrate": "node src/scripts/migrate.js",
+    "news:stats": "node src/scripts/news.js",
+    "loadtest:docker": "docker run --rm --network=host -v \"$PWD/loadtests:/scripts\" -e BASE_URL=http://localhost:4173 grafana/k6 run /scripts/ws-500-smoke.js",
+    "loadtest:ws:docker": "docker run --rm --network=host -v \"$PWD/loadtests:/scripts\" -e BASE_URL=http://localhost:4173 -e TARGET_VUS=500 -e HOLD_SECONDS=180 -e WARMUP_SECONDS=90 -e RAMP_DOWN_SECONDS=60 -e SESSION_SECONDS=55 grafana/k6 run /scripts/ws-500-realtime.js",
+    "build": "node src/scripts/atlas.js && tsc -p flight && vite build flight --outDir ../dist --emptyOutDir && node src/scripts/offline.js",
+    "prestart": "npm run build",
+    "predev": "npm run build",
+    "test:browser": "playwright test",
+    "loadtest:flight": "sh loadtests/flight.sh"
+  },
+  "keywords": [
+    "mmorpg",
+    "browser-game",
+    "space"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/orbitron": "^5.3.1",
+    "express": "^4.21.2",
+    "lucide": "^1.91.0",
+    "pg": "^8.18.0",
+    "three": "^0.180.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/three": "^0.180.0",
+    "jpeg-js": "^0.4.4",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "qs": "6.16.3"
+  }
+}

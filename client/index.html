@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1f2f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Voidmark</title>
+    <link rel="stylesheet" href="/styles.css?v=7" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+
+    <!-- ───────────── AUTH PAGE ───────────── -->
+    <div id="auth-page">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <h1>Voidmark</h1>
+          <p>Mine. Transport. Quest. Expand the frontier.</p>
+        </div>
+
+        <div class="auth-switch">
+          <button id="show-login-btn" class="active" type="button">Login</button>
+          <button id="show-register-btn" type="button">Register</button>
+        </div>
+
+        <div id="login-view" class="auth-view">
+          <form id="login-form" class="stack">
+            <input id="login-identity" type="text" placeholder="Email or username" autocomplete="username" required />
+            <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required />
+            <button type="submit">Login</button>
+          </form>
+        </div>
+
+        <div id="register-view" class="auth-view hidden">
+          <form id="register-form" class="stack">
+            <input id="reg-email" type="email" placeholder="Email" autocomplete="email" required />
+            <input id="reg-username" type="text" placeholder="Username (3–24 chars)" autocomplete="username" required />
+            <input id="reg-password" type="password" placeholder="Password (8+ chars)" autocomplete="new-password" required minlength="8" />
+            <input id="reg-invite" type="password" placeholder="Pilot invite code" autocomplete="off" hidden />
+            <button type="submit">Create Account</button>
+          </form>
+        </div>
+
+        <div class="auth-links">
+          <a href="/">Play Voidmark 3D</a>
+          <a href="/news">Get updates</a>
+        </div>
+        <p id="subscriber-note" hidden>Alpha invite codes are for <a href="/news">60 Dev Minutes subscribers</a>.</p>
+        <div id="auth-status" class="auth-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ───────────── GAME PAGE ───────────── -->
+    <div id="game-page" class="hidden">
+
+      <header class="topbar">
+        <div class="topbar-main">
+          <h1>Voidmark</h1>
+          <p>Mine. Transport. Quest. Expand the frontier.</p>
+        </div>
+        <div class="topbar-meta">
+          <a href="/" style="color:#8eeaff">3D mode</a>
+          <span id="user-pill" class="user-pill"></span>
+          <button id="logout-btn" type="button" class="logout-btn">Logout</button>
+          <span id="network-status" class="network-pill online">Online</span>
+          <span id="cache-status" class="status">Offline cache inactive</span>
+        </div>
+      </header>
+
+      <div class="game-viewport">
+      <div class="canvas-wrap">
+        <canvas id="world-canvas" width="640" height="380"></canvas>
+        <canvas id="minimap-canvas" width="150" height="150" aria-label="Sector minimap"></canvas>
+        <div id="hud-status-text" class="hud-status-text">Ready</div>
+        <div id="quick-access-bar" class="quick-access-bar" aria-label="Quick access toolbar">
+          <button class="qa-btn" id="qa-inventory-btn" data-tab="combat" title="Inventory / Actions (I)"><span class="qa-icon">I</span><span class="qa-badge" id="qa-cargo-badge">0</span></button>
+          <button class="qa-btn" id="qa-quest-btn" data-tab="quests" title="Quest Tracker (Q)"><span class="qa-icon">Q</span><span class="qa-badge" id="qa-quest-badge">0</span></button>
+          <button class="qa-btn" id="qa-nav-btn" data-tab="sector" title="Navigation / Sector Map (N)"><span class="qa-icon">N</span></button>
+          <button class="qa-btn" id="qa-help-btn" data-tab="guide" title="Help / Guide (H)"><span class="qa-icon">?</span></button>
+        </div>
+        <div id="joystick-panel" class="joystick-panel">
+          <div id="joystick-base" class="joystick-base" aria-label="Navigation joystick">
+            <div id="joystick-thumb" class="joystick-thumb"></div>
+          </div>
+          <div id="joystick-status" class="status">Joystick idle</div>
+        </div>
+        <div id="keyboard-overlay" class="keyboard-overlay hidden" role="dialog" aria-label="Keyboard shortcuts">
+          <div class="keyboard-overlay-inner">
+            <h3>Keyboard Shortcuts</h3>
+            <table class="shortcut-table">
+              <tbody>
+                <tr><td class="shortcut-key">W A S D</td><td>Move ship</td></tr>
+                <tr><td class="shortcut-key">Arrow Keys</td><td>Move ship (alt)</td></tr>
+                <tr><td class="shortcut-key">Space / F</td><td>Fire weapon</td></tr>
+                <tr><td class="shortcut-key">M</td><td>Mine resource</td></tr>
+                <tr><td class="shortcut-key">E</td><td>Dock / Undock</td></tr>
+                <tr><td class="shortcut-key">Q</td><td>Autopilot to selected</td></tr>
+                <tr><td class="shortcut-key">J</td><td>Jump sector</td></tr>
+                <tr><td class="shortcut-key">I</td><td>Inventory / Actions panel</td></tr>
+                <tr><td class="shortcut-key">N</td><td>Navigation / Sector panel</td></tr>
+                <tr><td class="shortcut-key">T</td><td>Trade / Market panel</td></tr>
+                <tr><td class="shortcut-key">C</td><td>Chat panel</td></tr>
+                <tr><td class="shortcut-key">H</td><td>Help / Guide panel</td></tr>
+                <tr><td class="shortcut-key">1-8</td><td>Open panel tab by number</td></tr>
+                <tr><td class="shortcut-key">Tab</td><td>Cycle panel tabs</td></tr>
+                <tr><td class="shortcut-key">Escape</td><td>Close open panel</td></tr>
+                <tr><td class="shortcut-key">?</td><td>Toggle this overlay</td></tr>
+              </tbody>
+            </table>
+            <p class="shortcut-hint">Click anywhere or press ? to close</p>
+          </div>
+        </div>
+        <div id="death-overlay" class="death-overlay hidden" role="dialog" aria-label="Ship destroyed">
+          <div class="death-overlay-inner">
+            <h2 class="death-title">SHIP DESTROYED</h2>
+            <div id="death-penalties" class="death-penalties"></div>
+            <div id="death-timer" class="death-timer">Respawning in <span id="death-countdown">10</span>s</div>
+          </div>
+        </div>
+      </div>
+
+      <aside id="hud-sidebar" class="hud-sidebar">
+        <div class="hud-identity">
+          <span id="hud-coin" class="hud-coin">0 cr</span>
+          <span id="hud-level" class="hud-level">Lv 1</span>
+        </div>
+        <div class="hud-bars">
+          <div class="hud-bar-row">
+            <span class="hud-bar-label">HP</span>
+            <div class="hud-bar-track"><div id="hud-hp-fill" class="hud-bar-fill hud-hp"></div></div>
+            <span id="hud-hp-text" class="hud-bar-val">0/0</span>
+          </div>
+          <div class="hud-bar-row">
+            <span class="hud-bar-label">SH</span>
+            <div class="hud-bar-track"><div id="hud-sh-fill" class="hud-bar-fill hud-sh"></div></div>
+            <span id="hud-sh-text" class="hud-bar-val">0/0</span>
+          </div>
+          <div class="hud-bar-row">
+            <span class="hud-bar-label">FU</span>
+            <div class="hud-bar-track"><div id="hud-fu-fill" class="hud-bar-fill hud-fu"></div></div>
+            <span id="hud-fu-text" class="hud-bar-val">0/0</span>
+          </div>
+          <div class="hud-bar-row">
+            <span class="hud-bar-label">CG</span>
+            <div class="hud-bar-track"><div id="hud-cg-fill" class="hud-bar-fill hud-cg"></div></div>
+            <span id="hud-cg-text" class="hud-bar-val">0/0</span>
+          </div>
+        </div>
+        <div id="hud-sector-info" class="hud-sector-info">
+          <span id="hud-sector" class="hud-sector">--</span>
+          <span id="hud-danger" class="hud-danger"></span>
+        </div>
+        <div id="hud-events-indicator" class="hud-events-indicator hidden"></div>
+        <div class="hud-demand-section">
+          <span class="hud-demand-title">Sector Demand</span>
+          <div id="hud-demand-list" class="hud-demand-list"></div>
+        </div>
+      </aside>
+
+      <div class="panel-area-wrapper">
+      <nav class="action-bar" id="action-bar">
+        <button id="mobile-warp-btn" disabled title="Autopilot to selected node (Q)"><span class="action-label">Auto</span><span class="action-hint" id="action-hint-auto"></span></button>
+        <button id="mobile-dock-btn" disabled title="Dock or undock at nearby node (E)"><span class="action-label">Dock</span><span class="action-hint" id="action-hint-dock"></span></button>
+        <button id="mobile-mine-btn" disabled title="Mine resources from nearby node (M)"><span class="action-label">Mine</span><span class="action-hint" id="action-hint-mine"></span></button>
+        <button id="mobile-fire-btn" disabled title="Fire weapon at target (F / Space)"><span class="action-label">Fire</span><span class="action-hint" id="action-hint-fire"></span></button>
+        <button id="mobile-sell-btn" disabled title="Sell resources at station"><span class="action-label">Sell</span><span class="action-hint" id="action-hint-sell"></span></button>
+        <button id="mobile-jump-btn" disabled title="Jump to another sector (J)"><span class="action-label">Jump</span><span class="action-hint" id="action-hint-jump"></span></button>
+      </nav>
+
+      <div class="panel-panes">
+        <div class="panel-grip" aria-hidden="true"></div>
+        <button id="panel-close-btn" class="panel-close-btn" type="button" title="Close panel (Esc)" aria-label="Close panel">&times;</button>
+
+        <!-- ── Pilot tab (account + ship progression) ── -->
+        <div id="tab-pilot" class="panel-pane hidden">
+          <div id="account-summary" class="status">No account loaded</div>
+          <button id="upgrade-btn" disabled>Upgrade to Enhanced</button>
+
+          <h3>Create Character</h3>
+          <div id="char-error" class="char-error hidden"></div>
+          <form id="character-form" class="stack">
+            <input id="char-name" type="text" placeholder="Pilot name" required />
+            <select id="char-faction">
+              <option value="AURORA_LEAGUE">Aurora League</option>
+              <option value="IRON_SYNDICATE">Iron Syndicate</option>
+              <option value="OUTLAND_COLLECTIVE">Outland Collective</option>
+            </select>
+            <button type="submit" disabled>Create Character</button>
+          </form>
+
+          <h3>Your Characters</h3>
+          <select id="character-select" disabled></select>
+
+          <h3>Your Ship</h3>
+          <div id="ship-state" class="ship-state-card">
+            <div class="ship-state-empty">No ship selected</div>
+          </div>
+          <div id="faction-bonus-indicator" class="faction-bonus-indicator"></div>
+
+          <h3>Skill Tree</h3>
+          <div id="skills-visual" class="skills-visual"></div>
+          <div class="skill-actions">
+            <button id="skill-mining-btn" disabled>Upgrade Mining (1 SP)</button>
+            <button id="skill-engine-btn" disabled>Upgrade Engine (1 SP)</button>
+            <button id="skill-fuel-btn" disabled>Upgrade Fuel (1 SP)</button>
+          </div>
+
+          <h3>Ship Showroom</h3>
+          <div id="ship-showroom" class="ship-showroom">
+            <p class="status">Loading ship catalog...</p>
+          </div>
+        </div>
+
+        <!-- ── Status tab (character panel) ── -->
+        <div id="tab-status" class="panel-pane hidden">
+          <h3>Faction Reputation</h3>
+          <div id="faction-reputation-panel" class="faction-reputation-panel">
+            <div class="status">No faction data loaded</div>
+          </div>
+
+          <h3>Onboarding</h3>
+          <div id="onboarding-status" class="status">Onboarding unavailable</div>
+
+          <h3>Achievements</h3>
+          <button id="refresh-achievements-btn" disabled>Refresh</button>
+          <div id="achievements-panel" class="status">No achievements loaded</div>
+
+          <h3>Leaderboard</h3>
+          <div class="row">
+            <select id="leaderboard-category">
+              <option value="XP">XP</option>
+              <option value="COIN">Coin</option>
+              <option value="QUESTS_COMPLETED">Quests</option>
+              <option value="PVP_KILLS">PvP Kills</option>
+              <option value="PLANETS_OWNED">Planets</option>
+            </select>
+            <button id="refresh-leaderboard-btn" disabled>Refresh</button>
+          </div>
+          <pre id="leaderboard-panel" class="status">No leaderboard loaded</pre>
+
+          <details>
+            <summary>Pilot Telemetry</summary>
+            <pre id="character-state">No character selected</pre>
+          </details>
+        </div>
+
+        <!-- ── Sector tab ── -->
+        <div id="tab-sector" class="panel-pane hidden">
+          <p id="node-hint" class="status">Fly with WASD or joystick. Click nodes to inspect, double-click to autopilot. Planets have resources, colonies, and fast refuel (7.5/s). Stations let you trade and recruit crew (3/s refuel). Relays jump to other sectors.</p>
+          <div class="row">
+            <select id="sector-select" disabled></select>
+            <button id="jump-btn" disabled>Jump Sector</button>
+          </div>
+          <div class="row">
+            <select id="move-select" disabled></select>
+            <button id="move-btn" disabled>Autopilot</button>
+            <button id="dock-btn" disabled>Dock</button>
+          </div>
+          <div id="active-events-panel" class="active-events-panel">
+            <h3>Active Events</h3>
+            <ul id="active-events-list" class="active-events-list"></ul>
+          </div>
+          <aside class="inspector-panel" aria-label="Planet inspection">
+            <h3>Planet Inspection</h3>
+            <table id="inspection-table" class="inspection-table">
+              <tbody>
+                <tr>
+                  <th>Inspection</th>
+                  <td>Select a node on the map</td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+          <div id="selected-node" class="status">No node selected</div>
+        </div>
+
+        <!-- ── Combat tab ── -->
+        <div id="tab-combat" class="panel-pane hidden">
+          <h3>Cargo</h3>
+          <ul id="inventory-list" class="inventory-list"></ul>
+          <div id="inventory-summary" class="status">Cargo: 0/0</div>
+
+          <h3>Colony Trade</h3>
+          <div id="colony-trade-panel">
+            <div id="colony-trade-status" class="status">Dock at a planet to trade with its colony</div>
+            <p id="colony-trade-hint" class="hint-text hidden">Sell resources to the colony at dynamic prices. Higher demand = higher prices. Selling lowers demand over time.</p>
+            <ul id="colony-price-list" class="colony-price-list"></ul>
+            <div id="colony-trade-summary" class="trade-summary hidden"></div>
+          </div>
+
+          <h3>Crew</h3>
+          <div id="crew-status" class="status">Crew: 0/0</div>
+          <p id="crew-hint" class="hint-text">Recruit crew at stations (50 cr each). Drop them at your planets to grow population and upgrade colonies.</p>
+          <div class="row">
+            <input id="crew-amount" type="number" min="1" value="1" />
+            <button id="recruit-crew-btn" disabled>Recruit at Station (50 cr)</button>
+            <button id="drop-crew-btn" disabled>Drop as Colonists</button>
+          </div>
+
+          <h3>Mine</h3>
+          <div class="row">
+            <select id="mine-resource" disabled>
+              <option value="">Any resource</option>
+            </select>
+            <button id="mine-btn" disabled>Mine</button>
+          </div>
+
+          <div id="station-sell-section">
+            <h3>Sell at Station</h3>
+            <div id="station-sell-hint" class="status">Dock at a station to sell at flat prices</div>
+            <div id="station-sell-controls" class="row hidden">
+              <select id="sell-resource" disabled>
+                <option value="">Select resource...</option>
+              </select>
+              <input id="sell-amount" type="number" min="1" value="10" />
+              <button id="sell-btn" disabled>Sell</button>
+            </div>
+          </div>
+
+          <h3>Weapons</h3>
+          <div class="row">
+            <select id="weapon-select" disabled></select>
+            <button id="fire-btn" disabled>Fire</button>
+          </div>
+          <div id="combat-status" class="status">No target selected</div>
+
+          <h3>Planet Ownership</h3>
+          <div id="planet-ownership-info" class="status">Dock at a planet to see ownership options</div>
+          <div class="row">
+            <button id="claim-planet-btn" disabled>Claim Planet (2,200 cr)</button>
+            <button id="upgrade-colony-btn" disabled>Upgrade Colony</button>
+          </div>
+        </div>
+
+        <!-- ── Market tab ── -->
+        <div id="tab-market" class="panel-pane hidden">
+          <div id="market-summary" class="market-summary">
+            <span id="market-your-listings">Your Listings: 0/10</span>
+            <span id="market-dock-status" class="market-dock-badge undocked">Not docked at station</span>
+          </div>
+          <div class="row">
+            <select id="market-scope">
+              <option value="global">Global</option>
+              <option value="sector">Current Sector</option>
+            </select>
+            <button id="refresh-market-btn" disabled>Refresh Listings</button>
+          </div>
+
+          <details id="market-quick-sell" class="market-quick-sell">
+            <summary>Quick Sell from Cargo</summary>
+            <ul id="market-cargo-list" class="market-cargo-list"></ul>
+          </details>
+
+          <div id="market-create-form" class="market-create-form hidden">
+            <h4 id="market-create-title">Create Listing</h4>
+            <div class="row">
+              <input id="list-resource" type="text" placeholder="Resource code" />
+              <input id="list-amount" type="number" min="1" value="10" />
+              <input id="list-price" type="number" min="1" value="12" />
+              <button id="create-listing-btn" disabled>List on Market</button>
+              <button id="market-create-cancel" type="button" class="market-form-cancel">X</button>
+            </div>
+          </div>
+
+          <div id="market-listings-container" class="market-listings-container">
+            <div id="market-listings" class="market-listings-grid"></div>
+          </div>
+
+          <input id="buy-listing-id" type="hidden" />
+          <input id="buy-amount" type="hidden" value="1" />
+          <button id="buy-listing-btn" class="hidden" disabled>Buy</button>
+          <button id="cancel-listing-btn" class="hidden" disabled>Cancel Listing</button>
+        </div>
+
+        <!-- ── Quests tab ── -->
+        <div id="tab-quests" class="panel-pane hidden">
+          <div class="row">
+            <button id="refresh-quests-btn" disabled>Refresh Quests</button>
+          </div>
+
+          <!-- Daily Missions -->
+          <div id="daily-missions-section" class="daily-section">
+            <div class="daily-header">
+              <h3>Daily Missions</h3>
+              <span id="daily-reset-timer" class="daily-timer"></span>
+            </div>
+            <div id="daily-login-row" class="daily-login-row">
+              <button id="claim-login-btn" disabled>Claim Login Reward</button>
+              <span id="login-streak-info" class="streak-info"></span>
+            </div>
+            <ul id="daily-missions-list"></ul>
+          </div>
+
+          <div class="quest-columns">
+            <div>
+              <div class="quest-section-header">
+                <h3>Available</h3>
+                <div id="quest-filters" class="quest-filters" role="radiogroup" aria-label="Filter quests by type">
+                  <button class="quest-filter-btn active" data-filter="ALL">All</button>
+                  <button class="quest-filter-btn" data-filter="MINING">Mining</button>
+                  <button class="quest-filter-btn" data-filter="DELIVERY">Delivery</button>
+                  <button class="quest-filter-btn" data-filter="BOUNTY">Bounty</button>
+                  <button class="quest-filter-btn" data-filter="SCAN">Scan</button>
+                  <button class="quest-filter-btn" data-filter="ESCORT">Escort</button>
+                </div>
+              </div>
+              <ul id="available-quests"></ul>
+            </div>
+            <div>
+              <h3>Active</h3>
+              <ul id="active-quests"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Chat tab (chat + event log combined) ── -->
+        <div id="tab-chat" class="panel-pane hidden">
+          <div class="row">
+            <select id="chat-channel">
+              <option value="SECTOR">Sector</option>
+              <option value="GLOBAL">Global</option>
+              <option value="CLAN">Clan</option>
+            </select>
+            <button id="refresh-chat-btn" disabled>History</button>
+          </div>
+          <div class="row">
+            <input id="chat-message-input" type="text" maxlength="280" placeholder="Type message..." />
+            <button id="chat-send-btn" disabled>Send</button>
+          </div>
+          <pre id="chat-log">No chat yet</pre>
+          <h3>Event Log</h3>
+          <pre id="event-log"></pre>
+        </div>
+
+        <!-- ── Guide tab (in-game help) ── -->
+        <div id="tab-guide" class="panel-pane hidden">
+          <div class="guide-panel">
+            <h2 class="guide-title">Pilot's Guide to Voidmark</h2>
+
+            <details class="guide-section" open>
+              <summary>Getting Started</summary>
+              <div class="guide-content">
+                <p>Welcome to <strong>Voidmark</strong>, a browser-based space MMORPG. Explore a procedurally-generated galaxy, mine resources, complete quests, trade with other players, and build your empire.</p>
+                <p><strong>Core loop:</strong> Travel &rarr; Mine &rarr; Sell &rarr; Earn XP &amp; Credits &rarr; Upgrade Ship &rarr; Claim Planets</p>
+                <h4>Controls</h4>
+                <table class="guide-table">
+                  <tbody>
+                    <tr><td class="guide-key">W A S D / Arrows</td><td>Fly your ship</td></tr>
+                    <tr><td class="guide-key">Click node</td><td>Inspect a node on the map</td></tr>
+                    <tr><td class="guide-key">Double-click node</td><td>Autopilot to that node</td></tr>
+                    <tr><td class="guide-key">Q</td><td>Autopilot to selected node</td></tr>
+                    <tr><td class="guide-key">M</td><td>Mine resources</td></tr>
+                    <tr><td class="guide-key">E</td><td>Dock / Undock</td></tr>
+                    <tr><td class="guide-key">Space / F</td><td>Fire weapon</td></tr>
+                    <tr><td class="guide-key">J</td><td>Jump sector (at relay)</td></tr>
+                    <tr><td class="guide-key">I</td><td>Inventory / Actions panel</td></tr>
+                    <tr><td class="guide-key">N</td><td>Navigation / Sector panel</td></tr>
+                    <tr><td class="guide-key">T</td><td>Trade / Market panel</td></tr>
+                    <tr><td class="guide-key">C</td><td>Chat panel</td></tr>
+                    <tr><td class="guide-key">H</td><td>Help / Guide panel</td></tr>
+                    <tr><td class="guide-key">1-8</td><td>Open panel by number</td></tr>
+                    <tr><td class="guide-key">Tab</td><td>Cycle panel tabs</td></tr>
+                    <tr><td class="guide-key">Escape</td><td>Close open panel</td></tr>
+                    <tr><td class="guide-key">?</td><td>Keyboard shortcut overlay</td></tr>
+                  </tbody>
+                </table>
+                <p>On mobile, use the on-screen joystick and action bar buttons instead.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Navigation &amp; Sectors</summary>
+              <div class="guide-content">
+                <p>The galaxy is a <strong>10&times;10 grid of 100 sectors</strong>. Each sector contains nodes you can interact with. Fly to the edge of a sector to cross into the next one, or use a Relay node to jump farther.</p>
+                <h4>Node Types</h4>
+                <table class="guide-table">
+                  <thead><tr><th>Type</th><th>Features</th></tr></thead>
+                  <tbody>
+                    <tr><td>Planet</td><td>Mine resources, build colonies, fast refuel (7.5/s)</td></tr>
+                    <tr><td>Station</td><td>Trade, recruit crew, refuel (3/s)</td></tr>
+                    <tr><td>Asteroid</td><td>Mining only</td></tr>
+                    <tr><td>Moon</td><td>Mining only</td></tr>
+                    <tr><td>Relay</td><td>Jump to linked sectors</td></tr>
+                  </tbody>
+                </table>
+                <h4>Fuel</h4>
+                <p>Your ship burns fuel at <strong>1.35/s</strong> while thrusting. Dock on a planet to refuel at 7.5/s before skill bonuses. When fuel runs out, you enter <strong>emergency low-power mode</strong> with severely reduced thrust and speed.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Mining &amp; Resources</summary>
+              <div class="guide-content">
+                <p>Fly within <strong>6 units</strong> of a node, then press <strong>Mine</strong> or the <strong>M</strong> key. Your mining rate depends on your ship class and mining skill level (+8% per level).</p>
+                <h4>8 Resource Types</h4>
+                <table class="guide-table">
+                  <thead><tr><th>Category</th><th>Resource</th><th>Base Price</th></tr></thead>
+                  <tbody>
+                    <tr><td>Sustenance</td><td>Water Ice</td><td>8 cr</td></tr>
+                    <tr><td rowspan="4">Construction</td><td>Iron Ore</td><td>7 cr</td></tr>
+                    <tr><td>Copper Ore</td><td>9 cr</td></tr>
+                    <tr><td>Silica</td><td>6 cr</td></tr>
+                    <tr><td>Cobalt Ore</td><td>18 cr</td></tr>
+                    <tr><td rowspan="2">Energy</td><td>Uranium Ore</td><td>24 cr</td></tr>
+                    <tr><td>Xenon Gas</td><td>20 cr</td></tr>
+                    <tr><td>Advanced</td><td>Titanium Ore</td><td>16 cr</td></tr>
+                  </tbody>
+                </table>
+                <p>Resources regenerate over time at nodes, so no deposit is ever permanently depleted.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Ships</summary>
+              <div class="guide-content">
+                <p>There are 5 ship classes. You start with the Scout Mk I for free. Purchase upgrades at stations when you can afford them.</p>
+                <div class="guide-table-wrap">
+                <table class="guide-table guide-table-ships">
+                  <thead>
+                    <tr><th>Ship</th><th>Role</th><th>Cargo</th><th>Mining</th><th>Hull</th><th>Shield</th><th>Crew</th><th>Cost</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Scout Mk I</td><td>Explorer</td><td>28</td><td>2</td><td>120</td><td>90</td><td>4</td><td>Free</td></tr>
+                    <tr><td>Miner Mk I</td><td>Miner</td><td>48</td><td>5</td><td>130</td><td>80</td><td>6</td><td>2,400</td></tr>
+                    <tr><td>Interceptor Mk I</td><td>Combat</td><td>24</td><td>1</td><td>170</td><td>130</td><td>6</td><td>5,200</td></tr>
+                    <tr><td>Hauler Mk I</td><td>Hauler</td><td>85</td><td>2</td><td>220</td><td>120</td><td>12</td><td>5,800</td></tr>
+                    <tr><td>Cruiser Mk I</td><td>All-round</td><td>66</td><td>3</td><td>320</td><td>260</td><td>20</td><td>14,500</td></tr>
+                  </tbody>
+                </table>
+                </div>
+                <p><strong>Scout</strong> is your free starter -- balanced and quick. <strong>Miner</strong> has the best mining rate and large cargo. <strong>Interceptor</strong> is built for combat with high shield. <strong>Hauler</strong> hauls massive cargo loads. <strong>Cruiser</strong> is the endgame all-rounder with the toughest hull and shield.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Combat &amp; Weapons</summary>
+              <div class="guide-content">
+                <p>Click a hostile (or player in PvP zones) to target it, then press <strong>Fire</strong> or <strong>F</strong>. Damage hits shields first, then hull.</p>
+                <table class="guide-table">
+                  <thead><tr><th>Weapon</th><th>Damage</th><th>Range</th><th>Cooldown</th><th>Speed</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mining Laser</td><td>22</td><td>24</td><td>0.52s</td><td>58</td></tr>
+                    <tr><td>Pulse Cannon</td><td>36</td><td>20</td><td>0.76s</td><td>44</td></tr>
+                    <tr><td>Rail Driver</td><td>58</td><td>32</td><td>1.26s</td><td>86</td></tr>
+                  </tbody>
+                </table>
+                <p>Hit chance decreases with distance (93% up close, down to ~45% at max range). NPC hostiles wander the sector and aggro when you are within <strong>24 units</strong>. They attack at <strong>9 units</strong>. Stations have a <strong>9-unit safe zone</strong> where hostiles will not follow.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>PvP Combat</summary>
+              <div class="guide-content">
+                <p>PvP is enabled in <strong>high-danger sectors</strong> (danger level 4+). In these sectors, other players appear as targets you can fire upon.</p>
+                <p><strong>Kill reward:</strong> 50 + (danger level &times; 20) coin, 20 + (danger level &times; 10) XP.</p>
+                <p><strong>Safe zones:</strong> Stations have a 9-unit safe radius where combat is suppressed.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Death &amp; Respawn</summary>
+              <div class="guide-content">
+                <p>When your hull reaches 0, your ship is destroyed:</p>
+                <ul>
+                  <li><strong>15% of your coin</strong> is lost</li>
+                  <li><strong>All cargo</strong> is destroyed</li>
+                  <li><strong>All crew</strong> on board is lost</li>
+                </ul>
+                <p>You respawn at the nearest station after a <strong>10-second cooldown</strong>. Your ship hull is restored to <strong>25%</strong> and fuel is fully refilled.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Planets &amp; Colonies</summary>
+              <div class="guide-content">
+                <p>At pilot level 9, you can <strong>claim a planet</strong> for <strong>2,200 cr</strong>. As planet owner, you earn tax from all mining and trade that happens there.</p>
+                <h4>Colony Levels</h4>
+                <p>Colonies start at level 1 and auto-upgrade when population reaches thresholds:</p>
+                <table class="guide-table">
+                  <thead><tr><th>Level</th><th>Population Required</th></tr></thead>
+                  <tbody>
+                    <tr><td>2</td><td>10</td></tr>
+                    <tr><td>3</td><td>30</td></tr>
+                    <tr><td>4</td><td>75</td></tr>
+                    <tr><td>5</td><td>150</td></tr>
+                  </tbody>
+                </table>
+                <p>Tax starts at <strong>8%</strong> and increases with colony level (+2% per upgrade). The colony has a dynamic economy -- sell resources to it at demand-based prices. Higher demand means higher prices, but selling lowers demand over time.</p>
+                <p>To grow your colony population, <strong>recruit crew at stations</strong> (50 cr each) and <strong>drop them at your planet</strong> as colonists.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Quests</summary>
+              <div class="guide-content">
+                <p>Accept quests from the Quest board. There are <strong>50 quest templates</strong> with scaling rewards across 5 types:</p>
+                <table class="guide-table">
+                  <thead><tr><th>Type</th><th>Objective</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mining</td><td>Collect a specific resource amount</td></tr>
+                    <tr><td>Delivery</td><td>Transport cargo to a destination</td></tr>
+                    <tr><td>Bounty</td><td>Kill hostile NPCs</td></tr>
+                    <tr><td>Scan</td><td>Visit specific locations</td></tr>
+                    <tr><td>Escort</td><td>Travel through sectors</td></tr>
+                  </tbody>
+                </table>
+                <p><strong>FREE</strong> accounts can hold 2 active quests. <strong>ENHANCED</strong> accounts can hold 5.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Daily Missions &amp; Login Rewards</summary>
+              <div class="guide-content">
+                <h4>Daily Missions</h4>
+                <p>3 rotating daily missions refresh at midnight UTC. Daily missions give <strong>2x the normal quest rewards</strong>.</p>
+                <h4>Login Reward</h4>
+                <p>Claim a login reward once per day: <strong>50 coin + 30 XP</strong> base.</p>
+                <p>Logging in on consecutive days builds a streak bonus: <strong>+10% per day</strong>, up to <strong>+50% at 5 days</strong>. Miss a day and the streak resets to 1.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Marketplace</summary>
+              <div class="guide-content">
+                <p>Dock at a station to access the player-driven marketplace. You can list resources for sale at any price, and buy from other players' listings.</p>
+                <p><strong>FREE:</strong> up to 10 active listings. <strong>ENHANCED:</strong> up to 35 active listings.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Clans</summary>
+              <div class="guide-content">
+                <p>Create a clan for <strong>5,000 cr</strong>. Choose a name (3-32 characters) and a tag (2-4 alphanumeric characters). Max <strong>50 members</strong> per clan.</p>
+                <h4>Roles</h4>
+                <table class="guide-table">
+                  <thead><tr><th>Role</th><th>Permissions</th></tr></thead>
+                  <tbody>
+                    <tr><td>Leader</td><td>Invite, kick, promote, demote</td></tr>
+                    <tr><td>Officer</td><td>Invite, kick</td></tr>
+                    <tr><td>Member</td><td>Chat</td></tr>
+                  </tbody>
+                </table>
+                <p>Clan members share a private chat channel.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Achievements</summary>
+              <div class="guide-content">
+                <p>There are <strong>18 achievements</strong> tracking your progress across mining, trading, exploration, combat, quests, crew, ships, and planets. Each achievement grants bonus XP and coin when earned. Check your progress in the <strong>Status</strong> tab.</p>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>World Events</summary>
+              <div class="guide-content">
+                <p>Random events occur across the galaxy. Active events are shown in the Sector tab.</p>
+                <table class="guide-table">
+                  <thead><tr><th>Event</th><th>Duration</th><th>Effect</th></tr></thead>
+                  <tbody>
+                    <tr><td>Asteroid Storm</td><td>5 min</td><td>2x mining yield in affected sector</td></tr>
+                    <tr><td>Pirate Raid</td><td>3 min</td><td>5-8 extra hostiles flood a sector</td></tr>
+                    <tr><td>Trade Boom</td><td>5 min</td><td>1.5x sell prices for one resource (global)</td></tr>
+                    <tr><td>Distress Signal</td><td>3 min</td><td>First responder gets 500 coin + 120 XP</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="guide-section">
+              <summary>Membership Tiers</summary>
+              <div class="guide-content">
+                <table class="guide-table">
+                  <thead><tr><th>Feature</th><th>FREE</th><th>ENHANCED</th></tr></thead>
+                  <tbody>
+                    <tr><td>Character slots</td><td>1</td><td>1</td></tr>
+                    <tr><td>Active quests</td><td>2</td><td>5</td></tr>
+                    <tr><td>Market listings</td><td>10</td><td>35</td></tr>
+                  </tbody>
+                </table>
+                <p>ENHANCED is a <strong>convenience upgrade only</strong> -- it gives you more breadth, not more power. No combat advantage.</p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+      </div><!-- /.panel-panes -->
+
+      <nav class="panel-tabs">
+        <button class="tab-btn" data-tab="pilot">Ship</button>
+        <button class="tab-btn" data-tab="status">Stats</button>
+        <button class="tab-btn" data-tab="sector">Nav</button>
+        <button class="tab-btn" data-tab="combat">Act</button>
+        <button class="tab-btn" data-tab="market">Trade</button>
+        <button class="tab-btn" data-tab="quests">Quest</button>
+        <button class="tab-btn" data-tab="chat">Chat</button>
+        <button class="tab-btn tab-btn-guide" data-tab="guide">Help</button>
+      </nav>
+      </div><!-- /.panel-area-wrapper -->
+      </div><!-- /.game-viewport -->
+
+      <div id="toast-container" class="toast-container" aria-live="polite" aria-relevant="additions"></div>
+
+    </div><!-- /#game-page -->
+
+    <!-- ───────────── GUIDED TOUR MODAL ───────────── -->
+    <div id="tour-modal" class="tour-modal hidden" role="dialog" aria-modal="true">
+      <div class="tour-modal-card">
+        <div class="tour-modal-header">
+          <span id="tour-modal-step" class="tour-modal-step"></span>
+          <h2 id="tour-modal-title"></h2>
+        </div>
+        <div id="tour-modal-body" class="tour-modal-body"></div>
+        <div id="tour-modal-form" class="tour-modal-form hidden">
+          <input id="tour-char-name" type="text" placeholder="Pilot name" required />
+          <select id="tour-char-faction">
+            <option value="AURORA_LEAGUE">Aurora League — +15% trade prices</option>
+            <option value="IRON_SYNDICATE">Iron Syndicate — +15% combat damage</option>
+            <option value="OUTLAND_COLLECTIVE">Outland Collective — +15% mining yield</option>
+          </select>
+          <button id="tour-create-btn" type="button">Create Pilot &amp; Launch</button>
+          <div id="tour-create-error" class="tour-error hidden"></div>
+        </div>
+        <div class="tour-modal-footer">
+          <span id="tour-modal-progress" class="tour-modal-progress"></span>
+          <div class="tour-modal-actions">
+            <button id="tour-skip-btn" class="tour-skip-btn hidden" type="button">Skip tour</button>
+            <button id="tour-ok-btn" class="tour-ok-btn hidden" type="button">Got it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script src="/app.js?v=7" defer></script>
+  </body>
+</html>

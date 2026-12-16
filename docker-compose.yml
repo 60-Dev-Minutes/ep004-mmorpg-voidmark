@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: voidmark-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: voidmark
+      POSTGRES_USER: voidmark
+      POSTGRES_PASSWORD: voidmark
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - voidmark_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U voidmark -d voidmark']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voidmark-app
+    restart: unless-stopped
+    environment:
+      PORT: 4173
+      WORLD_TICK_MS: 200
+      SNAPSHOT_SAVE_MS: 3000
+      SUBSCRIBER_URL: ${SUBSCRIBER_URL:-}
+      DATABASE_URL: postgres://voidmark:voidmark@postgres:5432/voidmark
+    ports:
+      - '4173:4173'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:4173/api/health || exit 1']
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  voidmark_pgdata:

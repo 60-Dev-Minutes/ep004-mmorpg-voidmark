@@ -1,0 +1,256 @@
+@import '@fontsource/orbitron/latin-800.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+:root {
+  color-scheme: dark;
+  --ice: #5aebff;
+  --text: #effaff;
+  --muted: #a9bfd1;
+  --mono: 'IBM Plex Mono', monospace;
+  --title: Orbitron, sans-serif;
+  --pad: clamp(24px, 5.5vw, 112px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #050c16;
+  color: var(--text);
+  font:
+    500 18px/1.48 Barlow,
+    sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #030815f7 0%, #030b18e8 33%, #030c1a91 51%, transparent 72%),
+    linear-gradient(0deg, #030b18d9, transparent 35%),
+    url('./frontier.webp') 10% 50% / cover no-repeat;
+  z-index: -1;
+}
+header,
+.brand,
+.row,
+.eyebrow {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding: clamp(18px, 4vh, 44px) var(--pad);
+}
+.brand {
+  gap: 12px;
+  font: 800 18px var(--title);
+  letter-spacing: 0.13em;
+}
+.brand svg {
+  color: var(--ice);
+}
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+a:hover,
+#channel {
+  color: var(--ice);
+}
+.return,
+.eyebrow,
+label,
+button,
+h2,
+#channel {
+  font: 500 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+a span {
+  font-size: 18px;
+  vertical-align: middle;
+}
+main {
+  width: min(480px, 45vw);
+  margin: auto 0 auto max(var(--pad), 9vw);
+  padding: 24px 0 9vh;
+}
+.eyebrow,
+h2,
+#result {
+  color: var(--ice);
+}
+.eyebrow {
+  gap: 14px;
+  letter-spacing: 0.19em;
+}
+.eyebrow::before {
+  content: '';
+  height: 1px;
+  width: 34px;
+  background: currentColor;
+}
+h1 {
+  margin: 18px 0;
+  font: 800 clamp(40px, 4.45vw, 86px)/1.09 var(--title);
+  letter-spacing: -0.025em;
+}
+h1 span {
+  color: var(--ice);
+}
+p {
+  margin: 0;
+  color: #cee0ed;
+}
+form {
+  margin-top: 28px;
+}
+label,
+small {
+  display: block;
+  color: var(--muted);
+}
+.row {
+  margin: 9px 0;
+  gap: 8px;
+}
+input,
+button {
+  border-radius: 4px;
+  border: 0;
+  height: 50px;
+}
+input {
+  padding: 0 15px;
+  background: #071624e6;
+  border: 1px solid #86c0d366;
+  font:
+    500 17px Barlow,
+    sans-serif;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+}
+input::placeholder {
+  color: #98adc0;
+}
+button {
+  cursor: pointer;
+  padding: 0 20px;
+  color: #031624;
+  background: linear-gradient(115deg, #77f6ff, #29cde9);
+}
+button:hover {
+  background: #b2faff;
+}
+button:disabled {
+  opacity: 0.6;
+}
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+small {
+  font-size: 14px;
+}
+#result:not(:empty) {
+  margin-top: 20px;
+}
+#result.error {
+  color: #ffab93;
+}
+section {
+  margin-top: 28px;
+  padding-top: 21px;
+  border-top: 1px solid #88c9ee44;
+  font-size: 16px;
+}
+h2 {
+  margin: 0 0 8px;
+  letter-spacing: 0.15em;
+}
+strong {
+  font-weight: 600;
+  color: var(--text);
+}
+#channel:not([hidden]) {
+  display: inline-block;
+  margin-top: 10px;
+}
+#channel:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1040px) {
+  main {
+    margin-left: var(--pad);
+    width: min(440px, 51vw);
+  }
+  body::before {
+    background-position: 50% 50%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  body::before {
+    position: absolute;
+    height: min(90vw, 485px);
+    background:
+      linear-gradient(#040c19cc, transparent 37%, #050c16 96%),
+      url('./frontier.webp') 96% 53% / cover no-repeat;
+  }
+  .brand {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 27px;
+    height: 27px;
+  }
+  .return {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  main {
+    margin: 0 auto;
+    width: min(480px, 100% - 2 * var(--pad));
+    padding: min(42vw, 224px) 0 44px;
+  }
+  h1 {
+    font-size: clamp(30px, 8.8vw, 46px);
+    margin: 10px 0 13px;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 span::before {
+    content: ' ';
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  body {
+    font-size: 16px;
+  }
+  form {
+    margin-top: 18px;
+  }
+  button {
+    padding: 0 14px;
+  }
+  section {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 375px) {
+  .row {
+    display: grid;
+  }
+  h1 {
+    font-size: 8vw;
+  }
+}

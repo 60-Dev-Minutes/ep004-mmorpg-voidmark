@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#050d17" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" />
+    <title>Voidmark | Frontier Online</title>
+  </head>
+  <body>
+    <canvas id="view" aria-label="Three-dimensional flight view"></canvas>
+    <div id="entry"></div>
+    <div id="markers"></div>
+    <svg width="0" height="0" style="position: absolute">
+      <symbol id="crest" viewBox="0 0 58 50">
+        <path fill="currentColor" d="M0 2h12l17 29L46 2h12L29 50z" />
+        <path fill="currentColor" d="M19 2h20L29 19z" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg width="36" height="34"><use href="#crest" /></svg><span>VOIDMARK</span>
+      </div>
+      <div id="system" hidden></div>
+      <div class="spacer"></div>
+      <span id="connection" class="mono">Connecting</span>
+      <button id="sound" class="icon" aria-label="Toggle audio" title="Sound" data-icon="muted"></button>
+      <button id="settings" class="icon" aria-label="Settings" title="Settings" data-icon="settings"></button>
+    </header>
+    <main id="welcome">
+      <section class="access">
+        <div class="kicker mono"><i></i>Frontier access</div>
+        <h1>VOIDMARK</h1>
+        <div id="auth"></div>
+        <div class="error" role="alert" id="feedback"></div>
+      </section>
+      <div id="showcase">
+        <div class="model-caption">
+          <div class="mono" id="classTag"></div>
+          <strong id="modelName"></strong>
+        </div>
+        <button class="icon" id="prev" aria-label="Previous ship" data-icon="left"></button>
+        <button class="icon" id="next" aria-label="Next ship" data-icon="right"></button>
+      </div>
+      <footer class="mono">
+        <a href="/classic">Classic view</a><i></i><button id="manual">Pilot's guide</button>
+      </footer>
+    </main>
+    <section id="hud" hidden>
+      <aside id="mission">
+        <div class="school-title">
+          <button id="fold" aria-expanded="true" aria-controls="lesson" title="Show or hide guidance">
+            <span class="mono" id="phase"></span><span data-icon="up"></span>
+          </button>
+          <button id="briefing" title="Flight school" aria-label="Flight school" data-icon="help"></button>
+        </div>
+        <div id="lesson">
+          <div id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong id="goal" aria-live="polite"></strong>
+          <p id="hint"></p>
+          <div class="lesson-actions">
+            <button id="guide" class="primary"></button>
+            <button id="alternate" hidden></button>
+          </div>
+        </div>
+      </aside>
+      <div id="target"></div>
+      <div id="cockpit" hidden></div>
+      <div id="reticle"></div>
+      <div id="courseInfo" class="mono"></div>
+      <div id="readouts" class="mono"></div>
+      <div id="player"></div>
+      <button id="radarBtn" aria-label="Galaxy map">
+        <canvas id="radar" width="304" height="304"></canvas>
+      </button>
+      <div id="controls"></div>
+      <nav id="bar"></nav>
+      <div id="joystick"><i></i></div>
+      <div id="flypad">
+        <button data-hold="r" data-icon="up" aria-label="Ascend"></button
+        ><button data-hold="v" data-icon="down" aria-label="Descend"></button>
+      </div>
+      <div id="combat"></div>
+    </section>
+    <section id="atlas" hidden>
+      <div class="mono" id="mapInfo"></div>
+      <div id="destination"></div>
+      <button class="icon" id="mapClose" aria-label="Close map" data-icon="close"></button>
+    </section>
+    <aside id="drawer" hidden>
+      <div class="row heading">
+        <h2 id="title"></h2>
+        <button class="icon" id="dismiss" data-icon="close" aria-label="Close panel"></button>
+      </div>
+      <div id="content"></div>
+    </aside>
+    <div id="notice" role="status"></div>
+    <div id="failure" hidden>
+      <h2>WebGL 2 unavailable</h2>
+      <a href="/classic">Launch Voidmark Classic</a>
+      <a href="/news">Get Voidmark updates</a>
+    </div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

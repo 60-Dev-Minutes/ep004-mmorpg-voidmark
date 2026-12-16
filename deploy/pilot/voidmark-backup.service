@@ -1,0 +1,16 @@
+[Unit]
+Description=Back up the Voidmark pilot database
+After=postgresql@16-voidmark.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/voidmark/current/deploy/pilot/backup.sh
+Nice=15
+CPUQuota=15%
+IOWeight=10
+MemoryMax=96M
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/backups/voidmark

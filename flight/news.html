@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#050d17" />
+    <meta
+      name="description"
+      content="Get Voidmark development news and playtest announcements. Alpha invite codes are reserved for 60 Dev Minutes subscribers."
+    />
+    <link rel="icon" href="/icon.svg" />
+    <title>Voidmark | Project news</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><svg width="36" height="34" viewBox="0 0 58 50" aria-hidden="true">
+          <path fill="currentColor" d="M0 2h12l17 29L46 2h12L29 50z M19 2h20L29 19z" /></svg
+        >VOIDMARK</a
+      >
+      <a class="return" href="/">Back to game <span aria-hidden="true">&nearr;</span></a>
+    </header>
+    <main>
+      <div class="eyebrow">Voidmark / Project news</div>
+      <h1>Follow the<br /><span>frontier.</span></h1>
+      <p id="summary">
+        Get development updates and playtest announcements for Voidmark, a multiplayer space RPG you can play
+        in your browser.
+      </p>
+      <form method="post" id="news">
+        <label for="email">Email address</label>
+        <div class="row">
+          <input
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+          <button type="submit">Subscribe</button>
+        </div>
+        <small>Subscribe to Voidmark emails only. Unsubscribe any time.</small>
+      </form>
+      <div id="result" role="status" aria-live="polite"></div>
+      <section>
+        <h2>Private alpha</h2>
+        <p>
+          Invite codes are reserved for <strong>60 Dev Minutes subscribers</strong>. Joining this news list
+          does not grant game access.
+        </p>
+        <a id="channel" hidden>Subscribe to 60 Dev Minutes <span aria-hidden="true">&nearr;</span></a>
+      </section>
+    </main>
+    <script type="module" src="/news.ts"></script>
+  </body>
+</html>
